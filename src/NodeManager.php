@@ -48,7 +48,8 @@ class NodeManager
         $values = [NodeModel::TYPE_CONTENT];
 
         if ([] !== $aliases) {
-            $columns[] = "alias IN ('".implode("','", $aliases)."')";
+            $columns[] = 'alias IN ('.implode(',', array_fill(0, \count($aliases), '?')).')';
+            $values = array_merge($values, $aliases);
         }
 
         if ([] !== $ids) {
